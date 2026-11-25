@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "opensearch",
+  "repo": "https://github.com/opensearch-project/OpenSearch",
+  "ref": "3.9.0",
+  "commit": "4ee42a94e87f66fbf1e62a9871b1b87f91e02472",
+  "tree_listing_sha256": "2ae217a7cfe15e67871dcb85116f6032694851802f619e60e9921326333b0902",
+  "file_count": 19243
+}

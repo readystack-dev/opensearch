@@ -1,0 +1,17 @@
+{
+  "schema": "kitforge.custody_inputs.v1",
+  "slug": "opensearch",
+  "repo": "https://github.com/opensearch-project/OpenSearch",
+  "ref": "3.9.0",
+  "commit": "4ee42a94e87f66fbf1e62a9871b1b87f91e02472",
+  "edition": "CE",
+  "ce_audit": {
+    "ce_only": true,
+    "ee_dirs_found": [],
+    "ee_stripped": [],
+    "allowlisted_benign_paths": [],
+    "method": "top-3-level dir scan, .git excluded, precise EE name match, strategy allowlist applied",
+    "note": "EE forks are separate products \u2014 never packaged. CE-only is pillar #1. allowlisted_benign_paths are OSS-repo artifacts named 'enterprise', NOT EE code.",
+    "rechecked_at": "package_archive"
+  }
+}

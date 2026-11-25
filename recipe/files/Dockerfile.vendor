@@ -1,0 +1,63 @@
+# =====================================================================
+# VENDOR STAGE (online) — does ALL network work, emits a fully-vendored,
+# ALREADY-PATCHED OpenSearch tree + apt deb closure so the offline build
+# needs zero network. OpenSearch is repackaged from the official Apache-2.0
+# tarball (its Gradle source build is impractical to vendor for
+# --network=none; the tarball IS the Apache-2.0 artifact).
+#   - patch-tree.sh is the whole tree recipe: drop the bundled JDK, remove the
+#     two security plugins and the k-NN plugin's AVX-512-only nmslib library,
+#     raise vulnerable bundled jars to version FLOORS
+#     (replace only when the bundled jar is older, never a downgrade), and the
+#     single-node config. docs/OPENSEARCH_BUILDOUT.md.
+#   - debvendor resolves the apt closure against the archive AS OF THIS BUILD:
+#     assemble_kit runs this file with --no-cache, so `apt-get update` is
+#     fresh every vendor run and the dist-upgrade lands the current
+#     noble-security / noble-updates versions (openssl, libc, ...), then
+#     fails unless the closure meets strategies/opensearch.json apt_refresh.
+# Export:  docker build --no-cache -f Dockerfile.vendor --target export \
+#            --output type=local,dest=./vendored .
+# =====================================================================
+
+# --- 1) Patch the OpenSearch tree (download + extract + overlay, all online) --
+FROM ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5 AS patch
+# Retarget: set both. The sha256 is computed AFTER verifying the download against upstream's published
+# opensearch-<v>-linux-x64.tar.gz.sha512 (3.9.0: a70e52a93ad66d94...c0a2099, verified 2026-10-10).
+ARG OPENSEARCH_VERSION=3.9.0
+ARG OPENSEARCH_SHA256=f52702238e4c3b331f19178008c24939a18f7d2df3107934b6090934406ecb12
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tar && rm -rf /var/lib/apt/lists/*
+COPY patch-tree.sh /usr/local/bin/patch-tree.sh
+WORKDIR /work
+RUN set -e; \
+    curl -fsSL "https://artifacts.opensearch.org/releases/bundle/opensearch/${OPENSEARCH_VERSION}/opensearch-${OPENSEARCH_VERSION}-linux-x64.tar.gz" -o os.tgz; \
+    echo "${OPENSEARCH_SHA256}  os.tgz" | sha256sum -c -; \
+    mkdir -p opensearch && tar -xzf os.tgz -C opensearch --strip-components=1 && rm os.tgz; \
+    sh /usr/local/bin/patch-tree.sh opensearch /tmp/j; \
+    rm -rf /tmp/j; \
+    tar -czf /opensearch-patched.tar.gz -C /work opensearch && \
+    echo "patched tree: $(du -sh /opensearch-patched.tar.gz | cut -f1)"
+
+# --- 2) apt CVE dist-upgrade closure + system JDK + runtime pkgs --------------
+# Always-Include-Phased-Updates: an -updates fix still mid-phase must not be held back from the closure.
+FROM ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5 AS debvendor
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get -y --download-only --no-install-recommends -o APT::Get::Always-Include-Phased-Updates=true dist-upgrade && \
+    apt-get -y --download-only --no-install-recommends -o APT::Get::Always-Include-Phased-Updates=true install \
+      openjdk-21-jre-headless ca-certificates curl tzdata && \
+    mkdir -p /debs && cp /var/cache/apt/archives/*.deb /debs/ && \
+    echo "vendored $(ls -1 /debs/*.deb | wc -l) debs"
+# CVE floors on OS packages mirror strategies/opensearch.json apt_refresh (hand kits do not read it): the closure above
+# must carry each at or above its fixed version (or the pinned base already has it), else the vendor run fails here
+# instead of shipping the old package (apt/libapt-pkg6.0t64 CVE-2026-109518, 3.9.0-r3 shipped 2.8.3).
+# The offline Dockerfiles then fail unless every vendored deb is installed at its vendored version (L-A106) and the
+# installed apt/libapt-pkg6.0t64 meet the same floors.
+RUN atleast() { f=$(ls /debs/"$1"_*.deb 2>/dev/null | head -1); \
+      if [ -n "$f" ]; then v=$(dpkg-deb -f "$f" Version); else v=$(dpkg-query -W -f='${Version}' "$1" 2>/dev/null); fi; \
+      [ -n "$v" ] && dpkg --compare-versions "$v" ge "$2" || \
+        { echo "apt floor $1 $2 did not take: ${v:-neither vendored nor in the base}" >&2; return 1; }; echo "apt floor $1 $2: $v"; } && \
+    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast openjdk-21-jre-headless 21.0.13.1+2-1~24.04.1
+
+# --- Export both to a FROM scratch layer -------------------------------------
+FROM scratch AS export
+COPY --from=patch /opensearch-patched.tar.gz /opensearch-src/opensearch-patched.tar.gz
+COPY --from=debvendor /debs /debs

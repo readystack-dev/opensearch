@@ -1,0 +1,33 @@
+{
+  "bases": [
+    {
+      "digest": "sha256:77eb101c607d6e3d4f5ad0c8a02c2136c689b98aba1f359e6502ba517e5c57ec",
+      "layout": "bases/ubuntu_24.04_2198e4c65076.oci",
+      "ref": "ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5"
+    }
+  ],
+  "engine": {
+    "archive": "toolchain/buildkit.tar",
+    "image_digest": "sha256:e0e67ea9c4bb07bdef683e29f70f3b623d1eb9c82274a9ec04e6bb0511449fb0",
+    "kind": "buildkit",
+    "tag": "moby/buildkit:v0.31.2"
+  },
+  "inputs": {
+    "context": ".",
+    "dockerfile": "Dockerfile.offline.pinned",
+    "mtime_policy": "clamp",
+    "source_date_epoch": 1795082360,
+    "tree_hash": "sha256:9109f4598c85cba413bdb72ddb8cbb07531c36ef34e591ff0ca352b12df5af9c"
+  },
+  "probe": {
+    "http_path": "/_cluster/health",
+    "port": 9200,
+    "timeout_s": 180
+  },
+  "schema": "readystack-rebuild-bundle/v0.1",
+  "subject": {
+    "config_digest": "sha256:eef6282e38948a31fa28c8cb4fea7572a65447ec8ca19354a9cca64aec7e647e",
+    "image_manifest_digest": "sha256:a094681b3c747c44cdfb0f02394892832573833d8a28a8bdb0166b181b701d20",
+    "name": "docker.io/readystack/opensearch:3.9.0-CE-ubuntu24.04-r7"
+  }
+}
