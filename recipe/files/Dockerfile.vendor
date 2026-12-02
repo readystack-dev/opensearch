@@ -19,7 +19,7 @@
 # =====================================================================
 
 # --- 1) Patch the OpenSearch tree (download + extract + overlay, all online) --
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS patch
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS patch
 # Retarget: set both. The sha256 is computed AFTER verifying the download against upstream's published
 # opensearch-<v>-linux-x64.tar.gz.sha512 (3.9.0: a70e52a93ad66d94...c0a2099, verified 2026-10-10).
 ARG OPENSEARCH_VERSION=3.9.0
@@ -38,7 +38,7 @@ RUN set -e; \
 
 # --- 2) apt CVE dist-upgrade closure + system JDK + runtime pkgs --------------
 # Always-Include-Phased-Updates: an -updates fix still mid-phase must not be held back from the closure.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS debvendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS debvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
     apt-get -y --download-only --no-install-recommends -o APT::Get::Always-Include-Phased-Updates=true dist-upgrade && \
@@ -55,7 +55,7 @@ RUN atleast() { f=$(ls /debs/"$1"_*.deb 2>/dev/null | head -1); \
       if [ -n "$f" ]; then v=$(dpkg-deb -f "$f" Version); else v=$(dpkg-query -W -f='${Version}' "$1" 2>/dev/null); fi; \
       [ -n "$v" ] && dpkg --compare-versions "$v" ge "$2" || \
         { echo "apt floor $1 $2 did not take: ${v:-neither vendored nor in the base}" >&2; return 1; }; echo "apt floor $1 $2: $v"; } && \
-    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast openjdk-21-jre-headless 21.0.13.1+2-1~24.04.1 && atleast libssh-4 0.10.6-2ubuntu0.6 && atleast libgssapi-krb5-2 1.20.1-6ubuntu2.12 && atleast libk5crypto3 1.20.1-6ubuntu2.12 && atleast libkrb5-3 1.20.1-6ubuntu2.12 && atleast libkrb5support0 1.20.1-6ubuntu2.12
+    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast openjdk-21-jre-headless 21.0.13.1+2-1~24.04.1 && atleast libssh-4 0.10.6-2ubuntu0.6 && atleast libgssapi-krb5-2 1.20.1-6ubuntu2.12 && atleast libk5crypto3 1.20.1-6ubuntu2.12 && atleast libkrb5-3 1.20.1-6ubuntu2.12 && atleast libkrb5support0 1.20.1-6ubuntu2.12 && atleast libsasl2-2 2.1.28+dfsg1-5ubuntu3.2 && atleast libsasl2-modules-db 2.1.28+dfsg1-5ubuntu3.2
 
 # --- Export both to a FROM scratch layer -------------------------------------
 FROM scratch AS export

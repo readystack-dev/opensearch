@@ -14,8 +14,8 @@
 #                                   raised to version floors)
 # The proven 0-fixable recipe is docs/OPENSEARCH_BUILDOUT.md.
 # =====================================================================
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
-ARG SOURCE_DATE_EPOCH=1795543323
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
+ARG SOURCE_DATE_EPOCH=1796191709
 ENV DEBIAN_FRONTEND=noninteractive TZ=UTC LANG=C.UTF-8 LC_ALL=C.UTF-8
 
 # Offline apt: dpkg-install the vendored closure (CVE dist-upgrade + OpenJDK 21
@@ -78,15 +78,19 @@ ENV OPENSEARCH_JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="OpenSearch"
 LABEL org.opencontainers.image.description="OpenSearch 3.9.0 Community Edition: the Apache-2.0 search and analytics engine on Ubuntu 24.04 and the system OpenJDK 21, repackaged by ReadyStack"
-LABEL org.opencontainers.image.version="3.9.0-CE-ubuntu24.04-r8"
+LABEL org.opencontainers.image.version="3.9.0-CE-ubuntu24.04-r9"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
-LABEL org.opencontainers.image.source="https://github.com/opensearch-project/OpenSearch"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/opensearch"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="opensearch"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="kit-prebuilt-tarball"
 LABEL readystack.open_source_note="Apache-2.0 OSS fork of Elasticsearch (which went SSPL/Elastic-License); repackaged from the official Apache tarball, hardened + jar-CVE-patched to Grade A"
 LABEL org.opencontainers.image.revision="4ee42a94e87f66fbf1e62a9871b1b87f91e02472"
+LABEL readystack.upstream.source="https://github.com/opensearch-project/OpenSearch"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/opensearch"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/opensearch#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 # <<< readystack OCI labels
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=45s --retries=5 \
