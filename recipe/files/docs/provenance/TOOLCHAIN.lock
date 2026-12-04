@@ -49,10 +49,25 @@
       "min_version": "2.1.28+dfsg1-5ubuntu3.2",
       "package": "libsasl2-modules-db",
       "reason": "USN-9275-1: libsasl2-modules-db 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "3.45.1-1ubuntu2.12",
+      "package": "libsqlite3-0",
+      "reason": "USN-9259-2: libsqlite3-0 3.45.1-1ubuntu2.11 -> 3.45.1-1ubuntu2.12. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     }
   ],
   "build_method": "kit-prebuilt-tarball",
-  "chain_id": 1374,
+  "chain_id": 1449,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -76,9 +91,9 @@
     "commit_epoch": 1790105837,
     "ref": "3.9.0",
     "repo": "https://github.com/opensearch-project/OpenSearch",
-    "source_date_epoch": 1796191709,
+    "source_date_epoch": 1796335285,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.9.0-CE-ubuntu24.04-r9 was cut (2026-12-02T06:08:29Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 4ee42a94e87f, dated 2026-09-22T19:37:17Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 3.9.0-CE-ubuntu24.04-r10 was cut (2026-12-03T22:01:25Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 4ee42a94e87f, dated 2026-09-22T19:37:17Z (source.commit_epoch)."
   },
   "version": "3.9.0"
 }

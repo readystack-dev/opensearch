@@ -15,7 +15,7 @@
 # The proven 0-fixable recipe is docs/OPENSEARCH_BUILDOUT.md.
 # =====================================================================
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
-ARG SOURCE_DATE_EPOCH=1796191709
+ARG SOURCE_DATE_EPOCH=1796335285
 ENV DEBIAN_FRONTEND=noninteractive TZ=UTC LANG=C.UTF-8 LC_ALL=C.UTF-8
 
 # Offline apt: dpkg-install the vendored closure (CVE dist-upgrade + OpenJDK 21
@@ -78,7 +78,7 @@ ENV OPENSEARCH_JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="OpenSearch"
 LABEL org.opencontainers.image.description="OpenSearch 3.9.0 Community Edition: the Apache-2.0 search and analytics engine on Ubuntu 24.04 and the system OpenJDK 21, repackaged by ReadyStack"
-LABEL org.opencontainers.image.version="3.9.0-CE-ubuntu24.04-r9"
+LABEL org.opencontainers.image.version="3.9.0-CE-ubuntu24.04-r10"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/opensearch"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
