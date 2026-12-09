@@ -64,10 +64,20 @@
       "min_version": "3.0.13-0ubuntu3.18",
       "package": "openssl",
       "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc6",
+      "reason": "CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc-bin",
+      "reason": "UBUNTU-CVE-2026-100290, UBUNTU-CVE-2026-115819, UBUNTU-CVE-2026-121758, UBUNTU-CVE-2026-124024 \u2026: libc-bin 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     }
   ],
   "build_method": "kit-prebuilt-tarball",
-  "chain_id": 1449,
+  "chain_id": 1561,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -91,9 +101,9 @@
     "commit_epoch": 1790105837,
     "ref": "3.9.0",
     "repo": "https://github.com/opensearch-project/OpenSearch",
-    "source_date_epoch": 1796335285,
+    "source_date_epoch": 1796826534,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.9.0-CE-ubuntu24.04-r10 was cut (2026-12-03T22:01:25Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 4ee42a94e87f, dated 2026-09-22T19:37:17Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 3.9.0-CE-ubuntu24.04-r11 was cut (2026-12-09T14:28:54Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 4ee42a94e87f, dated 2026-09-22T19:37:17Z (source.commit_epoch)."
   },
   "version": "3.9.0"
 }
