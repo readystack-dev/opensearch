@@ -1,4 +1,4 @@
-# Provenance — OpenSearch (`3.9.0-CE-ubuntu24.04-r11`)
+# Provenance — OpenSearch (`3.9.0-CE-ubuntu24.04-r12`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -14,24 +14,24 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `kit-prebuilt-tarball`; base image `ubuntu:24.04`
 - Built with `--network=none` from the vendored upstream release artifact (upstream's binaries, repackaged rather than compiled), dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796826534` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1797060261` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/opensearch:3.9.0-CE-ubuntu24.04-r11` — index digest `sha256:08a7553f8d01daf25c80b2c701091ebbc053c718182217fece8b8913a2d988cf` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:40afab6e10724b55cd9b73c252521ffc12c336841ea68480ce61e3950426cbdc` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/opensearch:3.9.0-CE-ubuntu24.04-r12` — index digest `sha256:049a92abfa1893b6be1881a16b9a1dd6f43c4714aeaf293db172c50e2c7ef25d` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:28b7ea1d8d37e528b65aa35f3da277c0d573928fd6113754f49bae270416ef5d` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/opensearch:3.9.0-CE-ubuntu24.04-r11`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/opensearch:3.9.0-CE-ubuntu24.04-r12`
 
 ## Pinned inputs, and why
 
-- 25 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 1, image digests 1, dependency versions readystack sets 15, files the vendor stage downloads 1, pins in the kit's dockerfiles 2, readystack's build engine 1, dependencies upstream chose 2).
+- 26 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 1, image digests 1, dependency versions readystack sets 16, files the vendor stage downloads 1, pins in the kit's dockerfiles 2, readystack's build engine 1, dependencies upstream chose 2).
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r11.trail.json`, published beside this archive and signed with the release key (`ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r11.trail.json.sigstore`), and readable at https://readystack.dev/products/opensearch/trail/3.9.0-CE-ubuntu24.04-r11.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r12.trail.json`, published beside this archive and signed with the release key (`ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r12.trail.json.sigstore`), and readable at https://readystack.dev/products/opensearch/trail/3.9.0-CE-ubuntu24.04-r12.
 
