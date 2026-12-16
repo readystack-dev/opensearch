@@ -1,9 +1,9 @@
 {
   "bases": [
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1797060261,
-    "tree_hash": "sha256:8b24b5c41a582e5106a2df0be8ddc797b98b3a59bc7dbea28ed2c4edc49f8f36"
+    "source_date_epoch": 1797444085,
+    "tree_hash": "sha256:b34a3aacde35b24d449868357c232b1a88458dddfa1d0912015a2ab9f62ffd84"
   },
   "probe": {
     "http_path": "/_cluster/health",
@@ -26,8 +26,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:0a528eedc87d701bee368a2313ae4c4e69ef998895963c0a93e2de2a7816ce85",
-    "image_manifest_digest": "sha256:28b7ea1d8d37e528b65aa35f3da277c0d573928fd6113754f49bae270416ef5d",
-    "name": "docker.io/readystack/opensearch:3.9.0-CE-ubuntu24.04-r12"
+    "config_digest": "sha256:2fc674c58e005e37c5a8445995f3881176ff1dfae18f32d4ffbecaac68418c61",
+    "image_manifest_digest": "sha256:4fba872c205d6cbf51352c129d8be446cdd34628dcac8a0b7519f6a5aa032e80",
+    "name": "docker.io/readystack/opensearch:3.9.0-CE-ubuntu24.04-r13"
   }
 }
