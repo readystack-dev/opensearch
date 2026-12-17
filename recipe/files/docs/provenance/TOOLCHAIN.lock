@@ -84,10 +84,20 @@
       "min_version": "5.38.2-3.2ubuntu0.8",
       "package": "perl-base",
       "reason": "USN-9806-1: perl-base 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "1:4.13+dfsg1-4ubuntu3.4",
+      "package": "passwd",
+      "reason": "CVE-2026-150246: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "1:4.13+dfsg1-4ubuntu3.4",
+      "package": "login",
+      "reason": "UBUNTU-CVE-2026-150246, USN-9867-1: login 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     }
   ],
   "build_method": "kit-prebuilt-tarball",
-  "chain_id": 1654,
+  "chain_id": 1669,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -111,9 +121,9 @@
     "commit_epoch": 1790105837,
     "ref": "3.9.0",
     "repo": "https://github.com/opensearch-project/OpenSearch",
-    "source_date_epoch": 1797444085,
+    "source_date_epoch": 1797524780,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.9.0-CE-ubuntu24.04-r13 was cut (2026-12-16T18:01:25Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 4ee42a94e87f, dated 2026-09-22T19:37:17Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 3.9.0-CE-ubuntu24.04-r14 was cut (2026-12-17T16:26:20Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 4ee42a94e87f, dated 2026-09-22T19:37:17Z (source.commit_epoch)."
   },
   "version": "3.9.0"
 }
