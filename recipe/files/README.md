@@ -1,6 +1,6 @@
-# Build kit for `readystack/opensearch:3.9.0-CE-ubuntu24.04-r15`
+# Build kit for `readystack/opensearch:3.9.0-CE-ubuntu24.04-r16`
 
-This archive rebuilds the linux/amd64 image `readystack/opensearch:3.9.0-CE-ubuntu24.04-r15` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:437d02ea32b8a4912ed53583b28091a10823526d9a7b2f52cbaa7888922c5a3c` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/opensearch:3.9.0-CE-ubuntu24.04-r16` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:ec5cd9ad636a91a57d49f1b625dd09216708be20d8e80781ee7ff7755557fe82` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/opensearch; the product page is https://readystack.dev/products/opensearch.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r15.tar.gz    # -p keeps each file's mode
-cd 3.9.0-CE-ubuntu24.04-r15
+tar -xpzf ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.tar.gz    # -p keeps each file's mode
+cd 3.9.0-CE-ubuntu24.04-r16
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r15.rebuild.json.sigstore https://readystack.dev/api/kit/opensearch/3.9.0-CE-ubuntu24.04-r15/files/ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r15.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r15.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.rebuild.json.sigstore https://readystack.dev/api/kit/opensearch/3.9.0-CE-ubuntu24.04-r16/files/ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

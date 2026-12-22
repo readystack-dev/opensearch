@@ -21,9 +21,9 @@
       "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     },
     {
-      "min_version": "1.20.1-6ubuntu2.12",
+      "min_version": "1.20.1-6ubuntu2.13",
       "package": "libgssapi-krb5-2",
-      "reason": "USN-9202-1: libgssapi-krb5-2 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+      "reason": "UBUNTU-CVE-2026-131918, UBUNTU-CVE-2026-137717, UBUNTU-CVE-2026-138338, UBUNTU-CVE-2026-144713 \u2026: libgssapi-krb5-2 1.20.1-6ubuntu2.12 -> 1.20.1-6ubuntu2.13. Mirrored in product-kits/opensearch/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     },
     {
       "min_version": "1.20.1-6ubuntu2.12",
@@ -102,7 +102,7 @@
     }
   ],
   "build_method": "kit-prebuilt-tarball",
-  "chain_id": 1690,
+  "chain_id": 1713,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -126,9 +126,9 @@
     "commit_epoch": 1790105837,
     "ref": "3.9.0",
     "repo": "https://github.com/opensearch-project/OpenSearch",
-    "source_date_epoch": 1797604104,
+    "source_date_epoch": 1797909927,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.9.0-CE-ubuntu24.04-r15 was cut (2026-12-18T14:28:24Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 4ee42a94e87f, dated 2026-09-22T19:37:17Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 3.9.0-CE-ubuntu24.04-r16 was cut (2026-12-22T03:25:27Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 4ee42a94e87f, dated 2026-09-22T19:37:17Z (source.commit_epoch)."
   },
   "version": "3.9.0"
 }
