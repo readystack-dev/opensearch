@@ -6,13 +6,13 @@
 
 # OpenSearch: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/opensearch:3.9.0-CE-ubuntu24.04-r16`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/opensearch:3.9.0-CE-ubuntu24.04-r17`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [3.9.0-CE-ubuntu24.04-r16](https://github.com/readystack-dev/opensearch/releases/tag/3.9.0-CE-ubuntu24.04-r16)
-- Image: [`docker.io/readystack/opensearch:3.9.0-CE-ubuntu24.04-r16`](https://hub.docker.com/r/readystack/opensearch/tags), manifest digest `sha256:ec5cd9ad636a91a57d49f1b625dd09216708be20d8e80781ee7ff7755557fe82`
+- Release: [3.9.0-CE-ubuntu24.04-r17](https://github.com/readystack-dev/opensearch/releases/tag/3.9.0-CE-ubuntu24.04-r17)
+- Image: [`docker.io/readystack/opensearch:3.9.0-CE-ubuntu24.04-r17`](https://hub.docker.com/r/readystack/opensearch/tags), manifest digest `sha256:6c67d250bbdb74f3aadb6317b7579b59db40e0faf361b6581fc1720f488b17dc`
 - Product page: https://readystack.dev/products/opensearch
 - Source and build recipe: https://readystack.dev/products/opensearch/recipe
-- Build trail: https://readystack.dev/products/opensearch/trail/3.9.0-CE-ubuntu24.04-r16
+- Build trail: https://readystack.dev/products/opensearch/trail/3.9.0-CE-ubuntu24.04-r17
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=opensearch
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/opensearch-proje
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-22 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-24 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 104 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`opensearch`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-22; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-24; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/opensearch.
@@ -45,7 +45,7 @@ OpenSearch is distributed under its upstream licence (Apache-2.0); the kit conta
 
 ## Download
 
-From the [3.9.0-CE-ubuntu24.04-r16 release](https://github.com/readystack-dev/opensearch/releases/tag/3.9.0-CE-ubuntu24.04-r16): `ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.tar.gz` (1.1 GB), SHA-256 `c12137357adda30a3a5a5914bf74e1799b384df09b182753f544183b389d1b00`.
+From the [3.9.0-CE-ubuntu24.04-r17 release](https://github.com/readystack-dev/opensearch/releases/tag/3.9.0-CE-ubuntu24.04-r17): `ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r17.tar.gz` (1.1 GB), SHA-256 `a3a868ed2e6d6dda168fed684e404b236bfd5047d2719fc1123442deb29c05ee`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.rebuild.json.sigstore ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.rebuild.json
+  --bundle ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r17.rebuild.json.sigstore ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r17.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.tar.gz
-cd 3.9.0-CE-ubuntu24.04-r16
+tar -xpzf ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r17.tar.gz
+cd 3.9.0-CE-ubuntu24.04-r17
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r16.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-opensearch-3.9.0-CE-ubuntu24.04-r17.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
